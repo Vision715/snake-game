@@ -205,7 +205,7 @@ function init() {
   started = false;
   floatTexts = [];
   pulseTime = 0;
-  high = Math.max(high || 0, +(localStorage.getItem('snakeHigh') || 0));
+  try { high = Math.max(high || 0, +(localStorage.getItem('snakeHigh') || 0)); } catch(e) {}
   scoreEl.textContent = '0';
   highEl.textContent = high;
   speedLvEl.textContent = 'Lv.1';
@@ -329,7 +329,7 @@ function endGame() {
   var isRecord = score > high;
   if (isRecord) {
     high = score;
-    localStorage.setItem('snakeHigh', high);
+    try { localStorage.setItem('snakeHigh', high); } catch(e) {}
     highEl.textContent = high;
   }
   finalScoreEl.textContent = score;
